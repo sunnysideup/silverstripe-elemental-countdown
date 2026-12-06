@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Dynamic\Elements\CountDown\Extensions;
 
 use SilverStripe\Core\Extension;
@@ -10,7 +12,7 @@ use SilverStripe\View\Requirements;
  */
 class LeftAndMainExtension extends Extension
 {
-    public function init()
+    public function onInit()
     {
         Requirements::css('dynamic/silverstripe-elemental-countdown: icons/icons.css');
     }
