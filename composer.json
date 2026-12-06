@@ -22,12 +22,9 @@
         }
     ],
     "require": {
-        "dnadesign/silverstripe-elemental": "^4.0",
-        "silverstripe/vendor-plugin": "^1.0"
+        "dnadesign/silverstripe-elemental": "*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^5.7",
-        "squizlabs/php_codesniffer": "*"
     },
     "config": {
         "process-timeout": 600
