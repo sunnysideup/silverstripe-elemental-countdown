@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Dynamic\Elements\CountDown\Extensions;
 
 use SilverStripe\Core\Extension;
