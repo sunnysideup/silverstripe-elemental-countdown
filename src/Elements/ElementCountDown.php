@@ -2,13 +2,14 @@
 
 namespace Dynamic\Elements\CountDown\Elements;
 
+use SilverStripe\Model\ArrayData;
+use SilverStripe\Core\Validation\ValidationResult;
 use \DateTime;
 use \DateTimeZone;
 use DNADesign\Elemental\Models\BaseElement;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\ORM\FieldType\DBField;
-use SilverStripe\View\ArrayData;
 
 /**
  * Class ElementCountDown
@@ -40,7 +41,7 @@ class ElementCountDown extends BaseElement
     /**
      * @var string
      */
-    private static $description = 'Displays a countdown to a specific date and time.';
+    private static $class_description = 'Displays a countdown to a specific date and time.';
 
     /**
      * @var array
@@ -104,10 +105,10 @@ class ElementCountDown extends BaseElement
         foreach ($timezoneIdentifiers as $timezoneIdentifier) {
             $currentTimezone = new DateTimeZone($timezoneIdentifier);
 
-            $tempTimezones[] = array(
+            $tempTimezones[] = [
                 'offset' => (int)$currentTimezone->getOffset($utcTime),
                 'identifier' => $timezoneIdentifier,
-            );
+            ];
         }
 
         // Sort the array by offset,identifier ascending
@@ -143,7 +144,7 @@ class ElementCountDown extends BaseElement
      */
     public function getType()
     {
-        return _t(__CLASS__ . '.BlockType', 'Countdown');
+        return _t(self::class . '.BlockType', 'Countdown');
     }
 
     /**
@@ -187,9 +188,9 @@ class ElementCountDown extends BaseElement
     }
 
     /**
-     * @return \SilverStripe\ORM\ValidationResult
+     * @return ValidationResult
      */
-    public function validate()
+    public function validate(): ValidationResult
     {
         $result = parent::validate();
 
@@ -200,7 +201,7 @@ class ElementCountDown extends BaseElement
 
         // skip if only sort changed
         $changed = $this->getChangedFields(true);
-        if (count($changed) == 1 && array_key_exists('Sort', $changed)) {
+        if (count($changed) === 1 && array_key_exists('Sort', $changed)) {
             return $result;
         }
 

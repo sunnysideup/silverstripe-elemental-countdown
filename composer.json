@@ -1,54 +1,54 @@
 {
-    "name": "dynamic/silverstripe-elemental-countdown",
-    "type": "silverstripe-vendormodule",
-    "description": "Display a countdown to a specific date and time",
-    "keywords": [
-        "silverstripe",
-        "elemental",
-        "blocks"
-    ],
-    "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Dynamic",
-            "email": "dev@dynamicagency.com",
-            "homepage": "http://www.dynamicagency.com"
-        }
-    ],
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/dynamic"
-        }
-    ],
-    "require": {
-        "dnadesign/silverstripe-elemental": "*"
-    },
-    "require-dev": {
-    },
-    "config": {
-        "process-timeout": 600
-    },
-    "extra": {
-        "expose": [
-            "thirdparty",
-            "icons",
-            "client/dist"
-        ],
-        "branch-alias": {
-            "dev-master": "2.0.x-dev"
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "Dynamic\\Elements\\CountDown\\": "src/",
-            "Dynamic\\Elements\\CountDown\\Tests\\": "tests/"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "scripts": {
-        "lint": "vendor/bin/phpcs src/ tests/",
-        "lint-clean": "vendor/bin/phpcbf src/ tests/"
+  "name": "dynamic/silverstripe-elemental-countdown",
+  "type": "silverstripe-vendormodule",
+  "description": "Display a countdown to a specific date and time",
+  "keywords": [
+    "silverstripe",
+    "elemental",
+    "blocks"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Dynamic",
+      "email": "dev@dynamicagency.com",
+      "homepage": "http://www.dynamicagency.com"
     }
+  ],
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/dynamic"
+    }
+  ],
+  "require": {
+    "silverstripe/framework": "^6",
+    "dnadesign/silverstripe-elemental": "^6.2"
+  },
+  "require-dev": {},
+  "config": {
+    "process-timeout": 600
+  },
+  "extra": {
+    "expose": [
+      "thirdparty",
+      "icons",
+      "client/dist"
+    ],
+    "branch-alias": {
+      "dev-master": "2.0.x-dev"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Dynamic\\Elements\\CountDown\\": "src/",
+      "Dynamic\\Elements\\CountDown\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "lint": "vendor/bin/phpcs src/ tests/",
+    "lint-clean": "vendor/bin/phpcbf src/ tests/"
+  }
 }
